@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminUserSeeder::class,
-            // MasterDataSeeder::class, // [SEMENTARA M1] Aktifkan kembali di M3.9
+            MasterDataSeeder::class,
         ]);
     }
 }

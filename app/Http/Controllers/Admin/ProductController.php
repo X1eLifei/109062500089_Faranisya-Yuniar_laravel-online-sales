@@ -79,11 +79,10 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
-        // === [SEMENTARA M2 - Aktifkan kembali di M3 setelah model StockMovement dibuat] ===
-        // if ($product->stockMovements()->exists()) {
-        //     $product->update(['is_active' => false]);
-        //     return back()->with('success', 'Produk memiliki histori stok, sehingga dinonaktifkan dan tidak dihapus.');
-        // }
+         if ($product->stockMovements()->exists()) {
+             $product->update(['is_active' => false]);
+             return back()->with('success', 'Produk memiliki histori stok, sehingga dinonaktifkan dan tidak dihapus.');
+         }
 
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
