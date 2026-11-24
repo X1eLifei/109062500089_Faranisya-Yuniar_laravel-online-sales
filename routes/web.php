@@ -5,12 +5,14 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ShippingServiceController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductCatalogController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('shop.index');
+// === Route Katalog M4 ===
+Route::get('/', [ProductCatalogController::class, 'index'])->name('shop.index');
+Route::get('/products/{product:slug}', [ProductCatalogController::class, 'show'])->name('shop.show');
 
+// === Route Autentikasi M1 ===
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
@@ -20,19 +22,21 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
+// === Route Admin (M1 Dummy + M2 + M3) ===
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
-
+    // === [DUMMY M1 - Ganti dengan DashboardController di M7.4] ===
     Route::get('/', function () {
         return 'Dashboard Admin (Dummy M1)';
     })->name('dashboard');
-    
 
+    // === Route M2 ===
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
     Route::resource('products', AdminProductController::class)->except('show');
 
+    // === Route M3 ===
     Route::get('/stock', [StockController::class, 'index'])->name('stock.index');
     Route::get('/stock/create', [StockController::class, 'create'])->name('stock.create');
     Route::post('/stock', [StockController::class, 'store'])->name('stock.store');
