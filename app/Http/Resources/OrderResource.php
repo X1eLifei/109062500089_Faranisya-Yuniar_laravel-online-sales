@@ -9,29 +9,24 @@ class OrderResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return [
-            'id' => $this->id,
-            'code' => $this->code,
-            'status' => $this->status,
-            'recipient_name' => $this->recipient_name,
-            'phone' => $this->phone,
-            'address' => $this->address,
-            'shipping' => [
-                'courier' => $this->shipping_courier,
-                'service' => $this->shipping_service,
-                'eta' => $this->shipping_eta,
-                'cost' => (float) $this->shipping_cost,
-            ],
-            'subtotal' => (float) $this->subtotal,
-            'grand_total' => (float) $this->grand_total,
-            'ordered_at' => $this->ordered_at?->toISOString(),
-            'validated_at' => $this->validated_at?->toISOString(),
-            'customer' => $this->whenLoaded('user', fn () => [
-                'id' => $this->user->id,
-                'name' => $this->user->name,
-                'email' => $this->user->email,
-            ]),
-            'items' => OrderItemResource::collection($this->whenLoaded('items')),
+    return [
+        'id' => $this->id,
+        'order_number' => $this->order_number,
+        'status' => $this->status,
+        'recipient_name' => $this->recipient_name,
+        'recipient_phone' => $this->recipient_phone,
+        'shipping_address' => $this->shipping_address,
+        'note' => $this->note,
+        'subtotal' => (float) $this->subtotal,
+        'shipping_cost' => (float) $this->shipping_cost,
+        'total' => (float) $this->total,
+        'created_at' => $this->created_at?->toISOString(),
+        'customer' => $this->whenLoaded('user', fn () => [
+            'id' => $this->user->id,
+            'name' => $this->user->name,
+            'email' => $this->user->email,
+        ]),
+        'items' => OrderItemResource::collection($this->whenLoaded('items')),
         ];
     }
 }

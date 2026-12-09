@@ -51,20 +51,17 @@ class CheckoutController extends Controller
             $code = 'ORD-'.now()->format('Ymd').'-'.Str::upper(Str::random(6));
 
             $order = Order::create([
-                'code' => $code,
+                'order_number' => $code,
                 'user_id' => $request->user()->id,
                 'shipping_service_id' => $shipping->id,
                 'recipient_name' => $validated['recipient_name'],
-                'phone' => $validated['phone'],
-                'address' => $validated['address'],
-                'shipping_courier' => $shipping->courier,
-                'shipping_service' => $shipping->service,
-                'shipping_eta' => $shipping->eta,
+                'recipient_phone' => $validated['phone'],
+                'shipping_address' => $validated['address'],
+                'note' => $validated['note'] ?? null,
                 'subtotal' => $subtotal,
                 'shipping_cost' => $shipping->cost,
-                'grand_total' => $subtotal + (float) $shipping->cost,
+                'total' => $subtotal + (float) $shipping->cost,
                 'status' => 'pending',
-                'ordered_at' => now(),
             ]);
 
             foreach ($requestedItems as $productId => $item) {
@@ -74,6 +71,7 @@ class CheckoutController extends Controller
 
                 $order->items()->create([
                     'product_id' => $product->id,
+                    'product_sku' => $product->sku,
                     'product_name' => $product->name,
                     'price' => $product->price,
                     'quantity' => $quantity,
