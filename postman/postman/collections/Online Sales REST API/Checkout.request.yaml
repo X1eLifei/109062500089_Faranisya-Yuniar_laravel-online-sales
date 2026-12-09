@@ -8,19 +8,25 @@ body:
   type: json
   content: "{\r
 
-    \  \"recipient_name\": \"Budi Customer\",\r
+    \  \"recipient_name\": \"Customer Praktikum\",\r
 
     \  \"phone\": \"081234567890\",\r
 
-    \  \"address\": \"Jl. Praktikum No. 10, Purwokerto\",\r
+    \  \"address\": \"Jl. Merdeka No. 10, Banjarmasin\",\r
 
     \  \"shipping_service_id\": 1,\r
 
+    \  \"notes\": \"Pengujian checkout production API\",\r
+
     \  \"items\": [\r
 
-    \    {\"product_id\": 1, \"quantity\": 2},\r
+    \    {\r
 
-    \    {\"product_id\": 2, \"quantity\": 1}\r
+    \      \"product_id\": 1,\r
+
+    \      \"quantity\": 1\r
+
+    \    }\r
 
     \  ]\r
 
