@@ -11,15 +11,15 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 class CustomerOrderController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
-    {
-        $orders = Order::query()
-            ->where('user_id', $request->user()->id)
-            ->with('items')
-            ->latest('ordered_at')
-            ->paginate(10);
+{
+    $orders = Order::query()
+        ->where('user_id', $request->user()->id)
+        ->with('items')
+        ->latest()
+        ->paginate(10);
 
-        return OrderResource::collection($orders);
-    }
+    return OrderResource::collection($orders);
+}
 
     public function show(Request $request, Order $order): OrderResource
     {

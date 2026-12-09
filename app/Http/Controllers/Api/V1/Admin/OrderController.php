@@ -23,11 +23,11 @@ class OrderController extends Controller
             ->when($request->filled('q'), function ($q) use ($request) {
                 $keyword = $request->string('q')->toString();
                 $q->where(function ($sub) use ($keyword) {
-                    $sub->where('code', 'like', "%{$keyword}%")
+                    $sub->where('order_number', 'like', "%{$keyword}%")
                         ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$keyword}%"));
                 });
             })
-            ->latest('ordered_at')
+            ->latest()
             ->paginate(15);
 
         return OrderResource::collection($orders);
@@ -46,8 +46,6 @@ class OrderController extends Controller
 
         $order->update([
             'status' => 'confirmed',
-            'validated_by' => $request->user()->id,
-            'validated_at' => now(),
         ]);
 
         return response()->json([
@@ -107,7 +105,7 @@ class OrderController extends Controller
                     'user_id' => $request->user()->id,
                     'type' => 'IN',
                     'quantity' => $item->quantity,
-                    'reference' => 'CANCEL-'.$order->code,
+                    'reference' => 'CANCEL-'.$order->order_number,
                     'note' => 'Pengembalian stok karena pesanan dibatalkan melalui REST API',
                     'movement_at' => now(),
                 ]);
@@ -115,8 +113,6 @@ class OrderController extends Controller
 
             $order->update([
                 'status' => 'cancelled',
-                'validated_by' => $request->user()->id,
-                'validated_at' => now(),
             ]);
         });
 
